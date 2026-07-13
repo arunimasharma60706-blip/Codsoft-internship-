@@ -1,0 +1,45 @@
+def chatbot():
+    print("🤖 ChatBot: Hello! I am a rule-based chatbot.")
+    print("Type 'bye' to end the conversation.\n")
+
+    while True:
+        user_input = input("You: ").lower()
+
+        if user_input in ["hello", "hi", "hey"]:
+            print("🤖 ChatBot: Hello! How can I help you today?")
+
+        elif "name" in user_input:
+            print("🤖 ChatBot: My name is RuleBot.")
+
+        elif "how are you" in user_input:
+            print("🤖 ChatBot: I am doing great! Thank you for asking.")
+
+        elif "course" in user_input or "study" in user_input:
+            print("🤖 ChatBot: I can help with programming and study-related questions.")
+
+        elif "python" in user_input:
+            print("🤖 ChatBot: Python is a popular programming language used in AI, web development, and data science.")
+
+        elif "c++" in user_input:
+            print("🤖 ChatBot: C++ is an object-oriented programming language widely used for software development.")
+
+        elif "ai" in user_input:
+            print("🤖 ChatBot: Artificial Intelligence enables machines to perform tasks that normally require human intelligence.")
+
+        elif "time" in user_input:
+            from datetime import datetime
+            current_time = datetime.now().strftime("%H:%M:%S")
+            print(f"🤖 ChatBot: The current time is {current_time}")
+
+        elif "thank" in user_input:
+            print("🤖 ChatBot: You're welcome!")
+
+        elif user_input == "bye":
+            print("🤖 ChatBot: Goodbye! Have a nice day.")
+            break
+
+        else:
+            print("🤖 ChatBot: Sorry, I don't understand that question.")
+
+# Run chatbot
+chatbot()

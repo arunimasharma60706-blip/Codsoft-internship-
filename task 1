@@ -1,0 +1,159 @@
+import math
+import os
+
+# Constants for players
+HUMAN = 'X'
+AI = 'O'
+EMPTY = ' '
+
+def print_board(board):
+    """Renders the current game board to the console."""
+    os.system('cls' if os.name == 'nt' else 'clear')
+    print("\n   Tic-Tac-Toe AI")
+    print("      0   1   2")
+    for idx, row in enumerate(board):
+        print(f"  {idx}   " + " | ".join(row))
+        if idx < 2:
+            print("     -----------")
+    print("\n")
+
+def check_winner(board):
+    """
+    Checks the board state for a winner.
+    Returns 'X', 'O' if someone won, 'Draw' if tied, or None if ongoing.
+    """
+    # Check rows and columns
+    for i in range(3):
+        if board[i][0] == board[i][1] == board[i][2] != EMPTY:
+            return board[i][0]
+        if board[0][i] == board[1][i] == board[2][i] != EMPTY:
+            return board[0][i]
+
+    # Check diagonals
+    if board[0][0] == board[1][1] == board[2][2] != EMPTY:
+        return board[0][0]
+    if board[0][2] == board[1][1] == board[2][0] != EMPTY:
+        return board[0][2]
+
+    # Check for empty spaces (if none, it's a draw)
+    for row in board:
+        if EMPTY in row:
+            return None
+
+    return 'Draw'
+
+def get_available_moves(board):
+    """Returns a list of tuples (row, col) for empty spaces."""
+    moves = []
+    for r in range(3):
+        for c in range(3):
+            if board[r][c] == EMPTY:
+                moves.append((r, c))
+    return moves
+
+def minimax(board, depth, alpha, beta, is_maximizing):
+    """
+    Minimax algorithm with Alpha-Beta Pruning.
+    AI maximizes score, Human minimizes score.
+    """
+    result = check_winner(board)
+    if result == AI:
+        return 10 - depth  # Win sooner rather than later
+    if result == HUMAN:
+        return depth - 10  # Delay losing if inevitable
+    if result == 'Draw':
+        return 0
+
+    if is_maximizing:
+        max_eval = -math.inf
+        for row, col in get_available_moves(board):
+            board[row][col] = AI
+            evaluation = minimax(board, depth + 1, alpha, beta, False)
+            board[row][col] = EMPTY
+            max_eval = max(max_eval, evaluation)
+            alpha = max(alpha, evaluation)
+            if beta <= alpha:
+                break  # Beta cutoff
+        return max_eval
+    else:
+        min_eval = math.inf
+        for row, col in get_available_moves(board):
+            board[row][col] = HUMAN
+            evaluation = minimax(board, depth + 1, alpha, beta, True)
+            board[row][col] = EMPTY
+            min_eval = min(min_eval, evaluation)
+            beta = min(beta, evaluation)
+            if beta <= alpha:
+                break  # Alpha cutoff
+        return min_eval
+
+def get_best_move(board):
+    """Evaluates all available moves and returns the optimal one for the AI."""
+    best_score = -math.inf
+    best_move = None
+    
+    for row, col in get_available_moves(board):
+        board[row][col] = AI
+        score = minimax(board, 0, -math.inf, math.inf, False)
+        board[row][col] = EMPTY
+        
+        if score > best_score:
+            best_score = score
+            best_move = (row, col)
+            
+    return best_move
+
+def main():
+    # Initialize an empty 3x3 board
+    board = [[EMPTY for _ in range(3)] for _ in range(3)]
+    
+    print("Welcome to Tic-Tac-Toe vs Unbeatable AI!")
+    print("You are 'X' and go first. Enter coordinates as: row col (e.g., 1 2)\n")
+    input("Press Enter to start...")
+
+    while True:
+        print_board(board)
+        
+        # --- Human Turn ---
+        while True:
+            try:
+                move_input = input("Your turn (row col): ").strip().split()
+                if len(move_input) != 2:
+                    raise ValueError
+                row, col = int(move_input[0]), int(move_input[1])
+                
+                if board[row][col] == EMPTY:
+                    board[row][col] = HUMAN
+                    break
+                else:
+                    print("That cell is already taken! Try again.")
+            except (ValueError, IndexError):
+                print("Invalid input. Please enter two numbers between 0 and 2 separated by a space.")
+
+        # Check if human won or drew
+        game_status = check_winner(board)
+        if game_status:
+            print_board(board)
+            if game_status == 'Draw':
+                print("It's a draw! Well played.")
+            else:
+                print("Incredible! You beat the unbeatable AI!") # This should mathematically never happen
+            break
+
+        # --- AI Turn ---
+        print("AI is thinking...")
+        ai_row, ai_col = get_best_move(board)
+        board[ai_row][ai_col] = AI
+
+        # Check if AI won or drew
+        game_status = check_winner(board)
+        if game_status:
+            print_board(board)
+            if game_status == AI:
+                print("The AI wins! Better luck next time.")
+            else:
+                print("It's a draw!")
+            break
+
+if __name__ == "__main__":
+    main()

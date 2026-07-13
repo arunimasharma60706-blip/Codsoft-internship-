@@ -1,0 +1,75 @@
+# Recommendation System for Books and Beauty Products
+
+# Data
+books = {
+    "fiction": [
+        "The Alchemist",
+        "Harry Potter",
+        "The Fault in Our Stars"
+    ],
+    "self-help": [
+        "Atomic Habits",
+        "The Power of Positive Thinking",
+        "Think and Grow Rich"
+    ],
+    "technology": [
+        "Python Crash Course",
+        "Artificial Intelligence Basics",
+        "Data Science for Beginners"
+    ]
+}
+
+beauty_products = {
+    "skincare": [
+        "Cetaphil Gentle Cleanser",
+        "Minimalist Vitamin C Serum",
+        "Neutrogena Moisturizer"
+    ],
+    "makeup": [
+        "Maybelline Fit Me Foundation",
+        "Lakme Eyeconic Kajal",
+        "L'Oreal Lipstick"
+    ],
+    "haircare": [
+        "Dove Hair Mask",
+        "Mamaearth Onion Shampoo",
+        "Tresemme Conditioner"
+    ]
+}
+
+print("===== Recommendation System =====")
+print("1. Book Recommendation")
+print("2. Beauty Product Recommendation")
+
+choice = input("Enter your choice (1 or 2): ")
+
+if choice == "1":
+    print("\nAvailable Categories:")
+    for category in books:
+        print("-", category)
+
+    preference = input("\nEnter preferred book category: ").lower()
+
+    if preference in books:
+        print("\nRecommended Books:")
+        for book in books[preference]:
+            print("✔", book)
+    else:
+        print("Category not found!")
+
+elif choice == "2":
+    print("\nAvailable Categories:")
+    for category in beauty_products:
+        print("-", category)
+
+    preference = input("\nEnter preferred beauty category: ").lower()
+
+    if preference in beauty_products:
+        print("\nRecommended Beauty Products:")
+        for product in beauty_products[preference]:
+            print("✔", product)
+    else:
+        print("Category not found!")
+
+else:
+    print("Invalid choice!")
